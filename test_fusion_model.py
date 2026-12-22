@@ -56,17 +56,18 @@ if __name__ == '__main__':
 
     # 如果是融合网络
     if args.arch == 'fusion_model':
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
         model = PIAFusion()
-        model = model.cuda()
-        model.load_state_dict(torch.load(args.fusion_pretrained))
+        model = model.to(device)
+        model.load_state_dict(torch.load(args.fusion_pretrained, map_location=device))
         model.eval()
         test_tqdm = tqdm(test_loader, total=len(test_loader))
         with torch.no_grad():
             for _, vis_y_image, cb, cr, inf_image, name in test_tqdm:
-                vis_y_image = vis_y_image.cuda()
-                cb = cb.cuda()
-                cr = cr.cuda()
-                inf_image = inf_image.cuda()
+                vis_y_image = vis_y_image.to(device)
+                cb = cb.to(device)
+                cr = cr.to(device)
+                inf_image = inf_image.to(device)
 
                 # 测试转为Ycbcr的数据再转换回来的输出效果，结果与原图一样，说明这两个函数是没有问题的。
                 # t = YCbCr2RGB2(vis_y_image[0], cb[0], cr[0])
