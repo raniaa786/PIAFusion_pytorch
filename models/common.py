@@ -95,3 +95,9 @@ def YCrCb2RGB(Y, Cb, Cr):
     out = temp.transpose(0, 1).reshape(C, W, H)
     out = clamp(out)
     return out
+
+def exposure_weights(y_list, sigma=0.2, eps=1e-6):
+    """Per-pixel trust maps: high near mid-grey, low near black or white."""
+    scores = [torch.exp(-((y - 0.5) ** 2) / (2 * sigma ** 2)) for y in y_list]
+    total = sum(scores) + eps  # eps stops a divide-by-zero
+    return [s / total for s in scores]
