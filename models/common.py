@@ -29,12 +29,12 @@ def gradient(input):
         [-1., 0., 1.],
         [-2., 0., 2.],
         [-1., 0., 1.]
-    ]).reshape(1, 1, 3, 3).cuda()
+    ]).reshape(1, 1, 3, 3).to(input.device)
     filter2.weight.data = torch.tensor([
         [1., 2., 1.],
         [0., 0., 0.],
         [-1., -2., -1.]
-    ]).reshape(1, 1, 3, 3).cuda()
+    ]).reshape(1, 1, 3, 3).to(input.device)
 
     g1 = filter1(input)
     g2 = filter2(input)
